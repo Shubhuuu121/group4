@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscription Revenue Simulator | SaaS Metrics for Founders</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Subscription Revenue Simulator</h1>
+      <p class="subtitle">Model churn, LTV, ARR &amp; growth — built for founders</p>
+    </header>
+
+    <main class="main">
+      <section class="inputs-panel">
+        <h2>Inputs</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="price">Monthly Price ($)</label>
+            <input type="number" id="price" value="29" min="1" step="1">
+          </div>
+          <div class="field">
+            <label for="churn">Monthly Churn (%)</label>
+            <input type="number" id="churn" value="5" min="0.1" max="100" step="0.1">
+          </div>
+          <div class="field">
+            <label for="adSpend">Monthly Ad Spend ($)</label>
+            <input type="number" id="adSpend" value="5000" min="0" step="100">
+          </div>
+          <div class="field">
+            <label for="growthRate">Monthly Growth Rate (%)</label>
+            <input type="number" id="growthRate" value="10" min="-100" max="100" step="0.5">
+          </div>
+          <div class="field">
+            <label for="initialCustomers">Starting Customers</label>
+            <input type="number" id="initialCustomers" value="100" min="1" step="1">
+          </div>
+          <div class="field">
+            <label for="cac">CAC per Customer ($)</label>
+            <input type="number" id="cac" value="150" min="0" step="1">
+          </div>
+        </div>
+        <div class="actions">
+          <button id="runSimulation" class="btn btn-primary">Run Simulation</button>
+          <button id="addScenario" class="btn btn-secondary">Add Scenario for Comparison</button>
+        </div>
+      </section>
+
+      <section class="metrics-panel">
+        <h2>Key Metrics</h2>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-label">LTV</span>
+            <span class="metric-value" id="ltv">—</span>
+            <span class="metric-hint">Lifetime value per customer</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">LTV:CAC</span>
+            <span class="metric-value" id="ltvCac">—</span>
+            <span class="metric-hint">Target &gt; 3x</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Month 12 ARR</span>
+            <span class="metric-value" id="arr12">—</span>
+            <span class="metric-hint">Annual run rate</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">CAC Payback</span>
+            <span class="metric-value" id="payback">—</span>
+            <span class="metric-hint">Months to recover CAC</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="charts-panel">
+        <div class="chart-row">
+          <div class="chart-container">
+            <h3>12‑Month Revenue Projection</h3>
+            <canvas id="revenueChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-row">
+          <div class="chart-container half">
+            <h3>ARR Growth</h3>
+            <canvas id="arrChart"></canvas>
+          </div>
+          <div class="chart-container half">
+            <h3>Customer Count</h3>
+            <canvas id="customersChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="scenarios-panel" id="scenariosPanel">
+        <h2>Scenario Comparison</h2>
+        <div id="scenariosList"></div>
+      </section>
+
+      <section class="export-panel">
+        <button id="exportCsv" class="btn btn-outline">Export to CSV</button>
+      </section>
+    </main>
+  </div>
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
